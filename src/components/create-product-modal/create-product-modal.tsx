@@ -6,20 +6,16 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useTheme } from "@mui/material/styles";
-import { Controller, FormProvider, useForm } from "react-hook-form";
-import { Box, TextField } from "@mui/material";
-import createProduct from "../../service/products/create-product";
+import type { IProductData } from "../../service/products/product.types";
+import { useProduct } from "../../context/ProductContext.config";
+import CreateProductForm from "./create-product-form";
 
-interface ResponsiveDialogProps {
-  setIsCreated: (isCreated: boolean) => void;
-}
-
-export default function ResponsiveDialog({
-  setIsCreated,
-}: ResponsiveDialogProps) {
+export default function ResponsiveDialog() {
   const [open, setOpen] = React.useState(false);
   const { breakpoints } = useTheme();
   const fullScreen = useMediaQuery(breakpoints.down("md"));
+
+  const { createProductService, getProductList } = useProduct();
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -29,23 +25,12 @@ export default function ResponsiveDialog({
     setOpen(false);
   };
 
-  const methods = useForm({
-    defaultValues: {
-      name: "",
-      price: "",
-    },
-  });
-
-  const { handleSubmit } = methods;
-
-  const submit = handleSubmit((data: any) => {
-    createProduct(data).then((response) => {
-      if (response) {
-        setIsCreated(true);
-        handleClose();
-      }
+  const submit = (data: Pick<IProductData, "name" | "price">) => {
+    createProductService(data, () => {
+      handleClose();
+      getProductList();
     });
-  });
+  };
 
   return (
     <React.Fragment>
@@ -64,50 +49,13 @@ export default function ResponsiveDialog({
           Create Product
         </DialogTitle>
         <DialogContent>
-          <Box sx={{ pt: 2 }}>
-            <FormProvider {...methods}>
-              <Box
-                component="form"
-                onSubmit={submit}
-                noValidate
-                sx={{ display: "flex", flexDirection: "column", gap: 2 }}
-              >
-                <Controller
-                  name="name"
-                  render={({ field }) => {
-                    return (
-                      <TextField
-                        {...field}
-                        fullWidth
-                        label="Enter Product Name"
-                        placeholder="Product Name"
-                      />
-                    );
-                  }}
-                />
-                <Controller
-                  name="price"
-                  render={({ field }) => {
-                    return (
-                      <TextField
-                        {...field}
-                        type="number"
-                        fullWidth
-                        label="Enter Product Price"
-                        placeholder="Product Price"
-                      />
-                    );
-                  }}
-                />
-              </Box>
-            </FormProvider>
-          </Box>
+          <CreateProductForm onSubmit={submit} />
         </DialogContent>
         <DialogActions>
           <Button autoFocus onClick={handleClose}>
             close
           </Button>
-          <Button onClick={submit} autoFocus>
+          <Button type="submit" form="create-product-form" autoFocus>
             save
           </Button>
         </DialogActions>

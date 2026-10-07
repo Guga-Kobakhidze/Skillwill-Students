@@ -1,6 +1,6 @@
 import { AxiosError } from "axios";
 import $api from "../../api";
-import ENDPOINTS from "../../config";
+import { ENDPOINTS } from "../../config";
 
 const getProducts = async () => {
   try {
