@@ -1,0 +1,15 @@
+{
+  "hello": "i am from georgia",
+  "table": {
+    "name": "სახელი",
+    "category": "კატეგორია",
+    "brand": "ბრენდი",
+    "inStock": "მარაგშია",
+    "isPopular": "პოპულარული",
+    "price": "ფასი",
+    "actions": "ქმედებები"
+  },
+  "price_with_currency": "{{price}} GEL",
+  "deleting": "იშლება..",
+  "delete": "წაშლა"
+}

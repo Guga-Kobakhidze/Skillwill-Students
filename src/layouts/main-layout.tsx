@@ -15,11 +15,14 @@ import logout from "../service/auth/logout";
 import { ROUTES } from "../config";
 import { type User } from "../service/auth/auth.types";
 import getUser from "../service/auth/get-user";
+import { useTranslation } from "react-i18next";
+import LocaleSwitcher from "../components/LocaleSwitcher/LocaleSwitcher";
 
 const settings = ["Profile", "Logout"];
 
 function MainLayout() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
   const [user, setUser] = useState<User | null>(null);
 
@@ -69,7 +72,7 @@ function MainLayout() {
                 LOGO
               </Typography>
             </Box>
-
+            {t("hello")}
             <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}>
               <IconButton
                 size="large"
@@ -100,7 +103,9 @@ function MainLayout() {
             >
               LOGO
             </Typography>
+
             <Box sx={{ flexGrow: 0 }}>
+              <LocaleSwitcher />
               <Tooltip title="Open settings">
                 <IconButton
                   onClick={handleOpenUserMenu}

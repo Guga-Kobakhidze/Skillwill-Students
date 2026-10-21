@@ -1,1 +1,1 @@
-export { default as ProductTable } from "./product-table/product-table";
+export { default as ProductTable } from "./products/product-table/product-table";

@@ -6,16 +6,16 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useTheme } from "@mui/material/styles";
-import type { IProductData } from "../../service/products/product.types";
-import { useProduct } from "../../context/ProductContext.config";
+import type { IProductData } from "../../../service/products/product.types";
 import CreateProductForm from "./create-product-form";
+import useCreateProduct from "../useCreateProduct";
 
 export default function ResponsiveDialog() {
   const [open, setOpen] = React.useState(false);
   const { breakpoints } = useTheme();
   const fullScreen = useMediaQuery(breakpoints.down("md"));
 
-  const { createProductService, getProductList } = useProduct();
+  const { createProduct, isCreatingProduct } = useCreateProduct();
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -26,9 +26,8 @@ export default function ResponsiveDialog() {
   };
 
   const submit = (data: Pick<IProductData, "name" | "price">) => {
-    createProductService(data, () => {
-      handleClose();
-      getProductList();
+    createProduct(data, {
+      onSuccess: handleClose,
     });
   };
 
@@ -52,10 +51,15 @@ export default function ResponsiveDialog() {
           <CreateProductForm onSubmit={submit} />
         </DialogContent>
         <DialogActions>
-          <Button autoFocus onClick={handleClose}>
+          <Button autoFocus onClick={handleClose} disabled={isCreatingProduct}>
             close
           </Button>
-          <Button type="submit" form="create-product-form" autoFocus>
+          <Button
+            type="submit"
+            form="create-product-form"
+            autoFocus
+            disabled={isCreatingProduct}
+          >
             save
           </Button>
         </DialogActions>

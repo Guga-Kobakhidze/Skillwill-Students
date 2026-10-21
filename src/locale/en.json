@@ -1,0 +1,15 @@
+{
+  "hello": "Hello",
+  "table": {
+    "name": "Name",
+    "category": "Category",
+    "brand": "Brand",
+    "inStock": "In Stock",
+    "isPopular": "Is Popular",
+    "price": "Price",
+    "actions": "Actions"
+  },
+  "price_with_currency": "{{price}} USD",
+  "deleting": "Deleting...",
+  "delete": "Delete"
+}

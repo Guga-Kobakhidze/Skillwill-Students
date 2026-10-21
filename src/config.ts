@@ -8,6 +8,10 @@ const ENDPOINTS = {
   ME: "/auth/me",
 };
 
+const QUERY_KEYS = {
+  PRODUCTS: "products",
+};
+
 const ROUTES = {
   HOME: "/",
   LOGIN: "/login",
@@ -16,6 +20,7 @@ const ROUTES = {
 const LOCALSTORAGE_KEYS = {
   ACCESS_TOKEN: "access_token",
   REFRESH_TOKEN: "refresh_token",
+  LANGUAGE: "language",
 };
 
-export { ENDPOINTS, ROUTES, LOCALSTORAGE_KEYS };
+export { ENDPOINTS, ROUTES, LOCALSTORAGE_KEYS, QUERY_KEYS };

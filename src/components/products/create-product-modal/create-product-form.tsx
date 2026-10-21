@@ -1,7 +1,7 @@
 import { Box } from "@mui/material";
 import { FormProvider, useForm } from "react-hook-form";
-import type { IProductData } from "../../service/products/product.types";
-import TextFieldElement from "../../shared/text-field-element";
+import type { IProductData } from "../../../service/products/product.types";
+import TextFieldElement from "../../../shared/text-field-element";
 
 interface CreateProductFormProps {
   onSubmit: (data: Pick<IProductData, "name" | "price">) => void;

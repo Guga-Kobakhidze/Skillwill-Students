@@ -1,13 +1,13 @@
+import React from "react";
 import { ProductTable } from "../components";
-import ResponsiveDialog from "../components/create-product-modal/create-product-modal";
-import ProductContextProvider from "../context/ProductContext";
+import ResponsiveDialog from "../components/products/create-product-modal/create-product-modal";
 
 const HomePage = () => {
   return (
-    <ProductContextProvider>
+    <React.Fragment>
       <ResponsiveDialog />
       <ProductTable />
-    </ProductContextProvider>
+    </React.Fragment>
   );
 };
 
